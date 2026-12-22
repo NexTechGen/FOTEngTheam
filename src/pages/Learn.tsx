@@ -1,0 +1,209 @@
+import { useMemo, useState } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { tutorialGroups } from '../data/tutorials'
+import { learningItems, getLearningItem, learningPath, type LearningFilter, type LearningItem } from '../data/learning'
+import { formatDate, useSeo } from '../hooks'
+import { PageHero, StatusTag } from '../components/Ui'
+import NotFound from './NotFound'
+
+const FILTERS: { key: LearningFilter; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'tutorial', label: 'Tutorials' },
+  { key: 'doc', label: 'Documentation' },
+  { key: 'installation', label: 'Installation' },
+  { key: 'administrator', label: 'Administrator' },
+  { key: 'developer', label: 'Developer' },
+]
+
+const kindLabel = (item: LearningItem) => (item.kind === 'tutorial' ? 'Tutorial' : 'Documentation')
+
+const categoryLabel = (item: LearningItem) =>
+  item.kind === 'tutorial'
+    ? tutorialGroups.find((g) => g.key === item.group)?.label ?? item.group
+    : item.category
+
+const kindTagClass = (item: LearningItem) => (item.kind === 'tutorial' ? 'tag tag--mint' : 'tag')
+
+const searchText = (item: LearningItem) =>
+  item.kind === 'tutorial'
+    ? `${item.title} ${item.description} ${item.category} ${item.steps.map((s) => `${s.title} ${s.body}`).join(' ')}`
+    : `${item.title} ${item.description} ${item.category} ${item.sections.map((s) => `${s.title} ${s.paragraphs?.join(' ') || ''} ${s.bullets?.join(' ') || ''}`).join(' ')}`
+
+export function LearnHub() {
+  useSeo(
+    'Installation Guide — FOT Engineering theme',
+    'Tutorials and documentation for the FOT Engineering WordPress theme in one searchable library — installation, administration, development, configuration and troubleshooting.',
+  )
+  const [params, setParams] = useSearchParams()
+  const raw = params.get('f')
+  const filter: LearningFilter = FILTERS.some((x) => x.key === raw) ? (raw as LearningFilter) : 'all'
+  const setFilter = (f: LearningFilter) => {
+    if (f === 'all') setParams({}, { replace: true })
+    else setParams({ f }, { replace: true })
+  }
+  const [query, setQuery] = useState('')
+
+  const results = useMemo(() => {
+    const byFilter = learningItems.filter((item) => {
+      if (filter === 'all') return true
+      if (filter === 'tutorial' || filter === 'doc') return item.kind === filter
+      return item.kind === 'tutorial' && item.group === filter
+    })
+    if (!query.trim()) return byFilter
+    const q = query.toLowerCase()
+    return byFilter.filter((item) => searchText(item).toLowerCase().includes(q))
+  }, [filter, query])
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Installation Guide"
+        title="Tutorials & documentation"
+        text="Every guide in one library — step-by-step tutorials and reference documentation for installing, managing and extending the theme. Search across all of it."
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Installation Guide' }]}
+      />
+      <section className="section">
+        <div className="container">
+          <div className="search">
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search tutorials and documentation…" aria-label="Search tutorials and documentation" />
+          </div>
+          <div className="filter-row" role="group" aria-label="Filter the learning library">
+            {FILTERS.map((f) => (
+              <button key={f.key} className={`filter-chip${filter === f.key ? ' active' : ''}`} onClick={() => setFilter(f.key)} aria-pressed={filter === f.key}>
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <p style={{ marginBottom: '1.2rem' }}>{results.length} guide{results.length === 1 ? '' : 's'}</p>
+          <div className="grid grid--3">
+            {results.map((item) => (
+              <Link className="mini-card" key={`${item.kind}-${item.id}`} to={learningPath(item)}>
+                <div className="mini-card__meta">
+                  <span className={kindTagClass(item)}>{kindLabel(item)}</span>
+                  <span className="tag tag--slate">{categoryLabel(item)}</span>
+                  <span style={{ fontSize: '.78rem', color: 'var(--text-muted)' }}>{item.readingTime} min read</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </Link>
+            ))}
+          </div>
+          {results.length === 0 && (
+            <div className="callout">
+              <span className="callout__icon" aria-hidden="true">ⓘ</span>
+              <p>No guides match “{query}”{filter !== 'all' ? ' in this filter' : ''}. Try a different term or choose “All”.</p>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  )
+}
+
+export function LearnArticle() {
+  const { kind, id } = useParams<{ kind: string; id: string }>()
+  const item = getLearningItem(id, kind === 'tutorial' ? 'tutorial' : kind === 'doc' ? 'doc' : undefined)
+  useSeo(
+    item ? `${item.title} — FOT Engineering ${item.kind === 'tutorial' ? 'tutorial' : 'documentation'}` : 'Guide not found — FOT Engineering',
+    item?.description || 'The requested guide could not be found.',
+  )
+  if (!item) return <NotFound />
+
+  const index = learningItems.findIndex((x) => x.kind === item.kind && x.id === item.id)
+  const prev = learningItems[index - 1]
+  const next = learningItems[index + 1]
+  const groupInfo = item.kind === 'tutorial' ? tutorialGroups.find((g) => g.key === item.group) : undefined
+  const isTutorial = item.kind === 'tutorial'
+
+  return (
+    <>
+      <PageHero
+        eyebrow={isTutorial ? `${groupInfo?.label ?? 'Tutorial'} tutorial` : item.category}
+        title={item.title}
+        text={item.description}
+        crumbs={[
+          { label: 'Home', to: '/' },
+          { label: 'Installation Guide', to: '/InstallationGuide' },
+          ...(isTutorial && groupInfo ? [{ label: groupInfo.label, to: `/InstallationGuide?f=${groupInfo.key}` }] : []),
+          { label: item.title },
+        ]}
+      />
+      <section className="section">
+        <div className="container article-grid">
+          <article className="article-body prose-max">
+            <div className="mini-card__meta" style={{ marginBottom: '1.5rem' }}>
+              <span className={kindTagClass(item)}>{kindLabel(item)}</span>
+              <span className="tag tag--slate">{categoryLabel(item)}</span>
+              {item.kind === 'tutorial' && <StatusTag status={item.difficulty} />}
+              <span style={{ fontSize: '.82rem', color: 'var(--text-muted)' }}>
+                {item.kind === 'tutorial' ? `${item.steps.length} steps · ` : ''}{item.readingTime} min read · Updated {formatDate(item.kind === 'doc' ? item.updated : '2026-12-21')}
+              </span>
+            </div>
+
+            {item.kind === 'tutorial' ? (
+              <>
+                <h2 id="steps">Step-by-step instructions</h2>
+                {item.steps.map((step, i) => (
+                  <div className="step" key={i}>
+                    <span className="step__num" aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                      {step.code && <pre><code>{step.code}</code></pre>}
+                      {step.note && <div className="callout"><p>{step.note}</p></div>}
+                    </div>
+                  </div>
+                ))}
+                {item.note && <div className="callout callout--warn"><span className="callout__icon" aria-hidden="true">i</span><p>{item.note}</p></div>}
+              </>
+            ) : (
+              item.sections.map((section) => (
+                <section key={section.id} id={section.id} style={{ scrollMarginTop: '100px' }}>
+                  <h2>{section.title}</h2>
+                  {section.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
+                  {section.steps && <ol>{section.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>}
+                  {section.bullets && <ul>{section.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>}
+                  {section.code && <pre><code>{section.code}</code></pre>}
+                  {section.note && <div className="callout"><span className="callout__icon" aria-hidden="true">ⓘ</span><p>{section.note}</p></div>}
+                </section>
+              ))
+            )}
+
+            <div className="article-nav">
+              <div><span>Previous</span>{prev ? <Link to={learningPath(prev)}>← {prev.title}</Link> : <span>—</span>}</div>
+              <div><span>Next</span>{next ? <Link to={learningPath(next)}>{next.title} →</Link> : <span>—</span>}</div>
+            </div>
+
+            {item.related.length > 0 && (
+              <div style={{ marginTop: '2.5rem' }}>
+                <h3>{isTutorial ? 'Related tutorials' : 'Related articles'}</h3>
+                <div className="grid grid--2">
+                  {item.related.map((rid) => {
+                    const rel = getLearningItem(rid, item.kind)
+                    return rel ? (
+                      <Link className="mini-card" key={rid} to={learningPath(rel)}>
+                        <span className="tag">{categoryLabel(rel)}</span>
+                        <h3 style={{ marginTop: '.7rem' }}>{rel.title}</h3>
+                        <p>{rel.description}</p>
+                      </Link>
+                    ) : null
+                  })}
+                </div>
+              </div>
+            )}
+          </article>
+          <aside className="toc">
+            <h4>On this page</h4>
+            {item.kind === 'tutorial' ? (
+              <a href="#steps">Step-by-step instructions</a>
+            ) : (
+              item.sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.title}</a>)
+            )}
+            <h4 style={{ marginTop: '1.4rem' }}>Installation Guide</h4>
+            <Link to="/InstallationGuide">All tutorials & documentation →</Link>
+          </aside>
+        </div>
+      </section>
+    </>
+  )
+}
