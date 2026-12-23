@@ -155,6 +155,6 @@ export const troubleshooting = [
     symptom: 'LocalWP site folder cannot be found',
     cause: 'Wrong site selected or files viewed outside the site root.',
     action: 'Open the correct LocalWP site and navigate to app/public/wp-content/themes/.',
-    to: '/InstallationGuide/tutorial/install-via-localwp',
+    to: '/InstallationGuide/tutorial/install-via-wordpress',
   },
 ]

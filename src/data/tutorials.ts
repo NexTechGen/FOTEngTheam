@@ -34,7 +34,7 @@ export interface Tutorial {
 const t = (x: Tutorial): Tutorial => x
 
 export const tutorials: Tutorial[] = [
-  // ---------------- Installation (4) ----------------
+  // ---------------- Installation (3) ----------------
   t({
     id: 'download-the-theme',
     group: 'installation',
@@ -44,7 +44,7 @@ export const tutorials: Tutorial[] = [
     difficulty: 'Beginner',
     readingTime: 3,
     video: 'https://youtu.be/XJx3NIWMwB4',
-    related: ['install-via-wordpress', 'install-via-localwp', 'initial-setup'],
+    related: ['install-via-wordpress', 'initial-setup'],
     steps: [
       { title: 'Open the official theme website', body: 'This site is the product website for the FOT Engineering theme.' },
       { title: 'Navigate to Downloads', body: 'Use the Downloads link in the header or the Download CTA on the homepage.' },
@@ -57,7 +57,7 @@ export const tutorials: Tutorial[] = [
     id: 'install-via-wordpress',
     group: 'installation',
     title: '2. Install through WordPress Admin',
-    description: 'Upload and activate the theme from Appearance → Themes in a standard WordPress install.',
+    description: 'Upload and activate the theme from Appearance → Themes. LocalWP runs standard WordPress, so the same process applies there too.',
     category: 'Installation',
     difficulty: 'Beginner',
     readingTime: 5,
@@ -71,31 +71,14 @@ export const tutorials: Tutorial[] = [
       { title: 'Choose the downloaded ZIP', body: 'Select the release ZIP you downloaded from the Downloads page and click Install Now.' },
       { title: 'Activate the theme', body: 'After installation completes, click Activate. Required pages are created automatically on activation.' },
       { title: 'Visit the frontend website', body: 'Open your site’s homepage to see the theme. If pages look missing, re-activate the theme or use Create / Repair Pages from the admin.' },
+      { title: 'Using LocalWP?', body: 'LocalWP sites are standard WordPress installations, so follow the same upload steps above. Alternatively, open the site folder and extract the release ZIP into app/public/wp-content/themes/ so that FOT-Engineering (with style.css inside) sits directly in themes/, then activate FOT Engineering in Appearance → Themes.', code: 'app/public/wp-content/themes/' },
     ],
     note: 'If WordPress reports a missing style.css stylesheet, the ZIP is not a correctly packaged theme. Download the release ZIP from this site, which is verified to contain FOT-Engineering/style.css.',
   }),
   t({
-    id: 'install-via-localwp',
-    group: 'installation',
-    title: '3. Install through LocalWP',
-    description: 'Place the theme folder directly into a LocalWP site and activate it in WordPress.',
-    category: 'Installation',
-    difficulty: 'Intermediate',
-    readingTime: 6,
-    related: ['download-the-theme', 'install-via-wordpress', 'initial-setup', 'dev-install'],
-    steps: [
-      { title: 'Open LocalWP', body: 'Start LocalWP and select your existing WordPress site.' },
-      { title: 'Open the site folder', body: 'Use “Open site folder” (or Show in Explorer) to reveal the site’s files.' },
-      { title: 'Navigate to the themes directory', body: 'Open app → public → wp-content → themes.', code: 'app/public/wp-content/themes/' },
-      { title: 'Extract the theme into the correct folder', body: 'Extract the release ZIP so that the folder FOT-Engineering sits directly inside themes/. style.css must be inside that folder — not inside a second nested ZIP folder.' },
-      { title: 'Return to WordPress Admin', body: 'Open the site’s admin area and go to Appearance → Themes.' },
-      { title: 'Activate FOT Engineering', body: 'Find FOT-Engineering in the installed themes list and click Activate.' },
-    ],
-  }),
-  t({
     id: 'initial-setup',
     group: 'installation',
-    title: '4. Initial theme setup',
+    title: '3. Initial theme setup',
     description: 'The essential first-pass checklist after activating the theme on a fresh WordPress site.',
     category: 'Installation',
     difficulty: 'Beginner',
@@ -460,7 +443,7 @@ export const tutorials: Tutorial[] = [
     category: 'Development',
     difficulty: 'Intermediate',
     readingTime: 6,
-    related: ['install-via-localwp', 'folder-structure', 'theme-modules'],
+    related: ['install-via-wordpress', 'folder-structure', 'theme-modules'],
     steps: [
       { title: 'Create a local WordPress site', body: 'Use LocalWP or another local WordPress environment with PHP 7.4+ and WordPress 6.0+.' },
       { title: 'Place the theme', body: 'Copy the FOT-Engineering folder to app/public/wp-content/themes/. Confirm style.css is inside that folder.' },

@@ -211,12 +211,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/install-via-localwp</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://example.com/learn/tutorial/initial-setup</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
