@@ -85,11 +85,11 @@ Redirect HTTP to HTTPS. HTTPS is required for a trustworthy download centre.
 
 - Open `/`, `/downloads`, `/docs`, `/tutorials/installation/install-via-wordpress`
   directly and refresh each page — SPA fallback must return `index.html`.
-- Download `fot-engineering-1.0.1.zip` and check the SHA-256 shown on the
+- Download `FOT-Engineering-1.1.0.zip` and check the SHA-256 shown on the
   download page:
 
   ```powershell
-  Get-FileHash .\fot-engineering-1.0.1.zip -Algorithm SHA256
+  Get-FileHash .\FOT-Engineering-1.1.0.zip -Algorithm SHA256
   ```
 
 - Confirm the archive contains `FOT-Engineering/style.css`.

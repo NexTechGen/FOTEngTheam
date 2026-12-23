@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { latestRelease } from '../data/releases'
+import { latestRelease, releases } from '../data/releases'
 import { DOWNLOAD_REQUEST_ENDPOINT } from '../config/downloadRequest'
+
+const REQUESTABLE_VERSIONS = releases.filter((r) => r.status === 'latest-stable' || r.status === 'previous-stable')
 
 type FormState = {
   fullName: string
@@ -9,6 +11,7 @@ type FormState = {
   institution: string
   country: string
   intendedUse: string
+  version: string
   consent: boolean
   website: string
 }
@@ -19,6 +22,7 @@ const initialForm: FormState = {
   institution: '',
   country: '',
   intendedUse: '',
+  version: latestRelease.version,
   consent: false,
   website: '',
 }
@@ -27,14 +31,15 @@ type SubmitResponse = { ok?: boolean; message?: string; source?: string; nonce?:
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export function DownloadRequestSection({ onClose }: { onClose: () => void }) {
+export function DownloadRequestSection({ onClose, defaultVersion }: { onClose: () => void; defaultVersion?: string }) {
   const overlayRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
   const restoreFocusRef = useRef<HTMLElement | null>(null)
-  const [form, setForm] = useState<FormState>(initialForm)
+  const [form, setForm] = useState<FormState>({ ...initialForm, version: defaultVersion || latestRelease.version })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [error, setError] = useState('')
+  const [submittedVersion, setSubmittedVersion] = useState(defaultVersion || latestRelease.version)
 
   const set = (key: keyof FormState, value: string | boolean) => setForm((f) => ({ ...f, [key]: value }))
 
@@ -107,7 +112,7 @@ export function DownloadRequestSection({ onClose }: { onClose: () => void }) {
       institution: form.institution.trim(),
       country: form.country.trim(),
       intendedUse: form.intendedUse.trim(),
-      version: latestRelease.version,
+      version: form.version,
       website: form.website,
     })
 
@@ -131,6 +136,7 @@ export function DownloadRequestSection({ onClose }: { onClose: () => void }) {
       }
 
       if (data.ok === true) {
+        setSubmittedVersion(form.version)
         setStatus('success')
         setError('')
         setForm(initialForm)
@@ -222,7 +228,7 @@ export function DownloadRequestSection({ onClose }: { onClose: () => void }) {
               <h4 className="drm__success-title">Request submitted successfully</h4>
               <p className="drm__success-text">Your download request has been received and is now <strong>pending review</strong>. You’ll receive an email update after the administrator reviews your request.</p>
               <div className="drm__success-meta">
-                <span>Version: v{latestRelease.version}</span>
+                <span>Version: v{submittedVersion}</span>
                 <span>Manual review</span>
               </div>
               <div className="drm__success-actions">
@@ -256,6 +262,17 @@ export function DownloadRequestSection({ onClose }: { onClose: () => void }) {
                   <input className="drm__input" name="country" value={form.country} onChange={(e) => set('country', e.target.value)} autoComplete="country-name" placeholder="Your country" />
                 </label>
               </div>
+
+              <label className="drm__field">
+                <span className="drm__label">Theme version <span className="drm__req">*</span></span>
+                <select className="drm__input" name="version" required value={form.version} onChange={(e) => set('version', e.target.value)}>
+                  {REQUESTABLE_VERSIONS.map((r) => (
+                    <option key={r.version} value={r.version}>
+                      v{r.version} {r.status === 'latest-stable' ? '(Latest stable)' : '(Previous stable)'}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
               <label className="drm__field">
                 <span className="drm__label">Intended use <span className="drm__opt">(optional)</span></span>

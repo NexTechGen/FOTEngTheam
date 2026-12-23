@@ -82,6 +82,7 @@ If not configured / request fails, it shows an honest error and does not claim s
 ## 5) Google Drive link management
 Per version, set Script Property:
 - `DRIVE_URL_1_0_1` = (manual Google Drive URL for v1.0.1)
+- `DRIVE_URL_1_1_0` = (manual Google Drive URL for v1.1.0)
 
 For future versions use same pattern:
 - `DRIVE_URL_1_1_0` etc. and add to `ALLOWED_VERSIONS`.

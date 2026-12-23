@@ -26,6 +26,7 @@ const groupLabels: Record<string, string> = {
 export default function Download() {
   const location = useLocation()
   const [showRequest, setShowRequest] = useState(location.hash === '#request')
+  const [requestVersion, setRequestVersion] = useState(latestRelease.version)
   useSeo(
     'Download — FOT Engineering theme releases',
     'Request the FOT Engineering WordPress theme. Submit your details and the developer will send you the download information.',
@@ -35,7 +36,8 @@ export default function Download() {
     if (location.hash === '#request') setShowRequest(true)
   }, [location.hash])
 
-  const openRequest = () => {
+  const openRequest = (version: string = latestRelease.version) => {
+    setRequestVersion(version)
     setShowRequest(true)
     window.history.replaceState(null, '', '/download#request')
   }
@@ -53,7 +55,7 @@ export default function Download() {
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Download' }]}
         actions={
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.8rem', marginTop: '1.6rem', alignItems: 'center' }}>
-            <button type="button" className="btn btn--primary" onClick={openRequest}>
+            <button type="button" className="btn btn--primary" onClick={() => openRequest(latestRelease.version)}>
               Download FOT Engineering <span aria-hidden="true">→</span>
             </button>
             <span style={{ color: 'var(--text-on-dark-muted)', fontSize: '.9rem' }}>Admin-reviewed request · no public direct download</span>
@@ -69,7 +71,7 @@ export default function Download() {
           </div>
 
 
-          {showRequest && <DownloadRequestSection onClose={closeRequest} />}
+          {showRequest && <DownloadRequestSection onClose={closeRequest} defaultVersion={requestVersion} />}
         </div>
       </section>
 
@@ -114,8 +116,8 @@ export default function Download() {
                     <td><span className={`tag ${r.status === 'latest-stable' ? 'tag--mint' : 'tag--amber'}`}>{statusLabel[r.status]}</span></td>
                     <td>WP {r.requiresWordPress}+ · PHP {r.requiresPhp}+</td>
                     <td>
-                      {r.status === 'latest-stable'
-                        ? <button type="button" className="btn btn--primary btn--sm" onClick={openRequest}>Request download</button>
+                      {(r.status === 'latest-stable' || r.status === 'previous-stable')
+                        ? <button type="button" className={r.status === 'latest-stable' ? 'btn btn--primary btn--sm' : 'btn btn--outline btn--sm'} onClick={() => openRequest(r.version)}>Request v{r.version}</button>
                         : <span className="tag tag--slate">No public package</span>}
                     </td>
                   </tr>
@@ -145,8 +147,8 @@ export default function Download() {
                       <h2 className="release-title">{r.status === 'latest-stable' ? 'Release package' : r.status === 'development' ? 'Initial development milestone' : `Version ${r.version}`}</h2>
                       <p className="release-summary">{r.summary}</p>
                     </div>
-                    {r.status === 'latest-stable'
-                      ? <button type="button" className="btn btn--primary" onClick={openRequest}>Request v{r.version}</button>
+                    {(r.status === 'latest-stable' || r.status === 'previous-stable')
+                      ? <button type="button" className={r.status === 'latest-stable' ? 'btn btn--primary' : 'btn btn--outline'} onClick={() => openRequest(r.version)}>Request v{r.version}</button>
                       : <span className="release-pill release-pill--none">No public package</span>}
                   </div>
                   <div className="release-meta">

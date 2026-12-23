@@ -36,25 +36,38 @@ export interface Release {
 export const releases: Release[] = [
   {
     version: '1.1.0',
-    date: '2027-01-15',
-    status: 'upcoming',
-    summary: 'Upcoming release introducing JSON-based site backups and bulk JSON upload/restore for FOT theme data.',
+    date: '2026-12-23',
+    status: 'latest-stable',
+    summary: 'Packaged release of FOT-Engineering adding the ZIP-only Backup & Restore foundation under Website Management, plus favicon/admin icon and admin UI fixes. Distributed to authorised FOT Engineering Technology administrators only.',
     requiresWordPress: '6.0',
     requiresPhp: '7.4',
+    // Public download is intentionally disabled. The theme package is provided only to authorised
+    // FOT Engineering Technology administrators.
+    size: '14.14 MB',
+    sha256: 'c396b97f844bb584b3ddaeeafa06631197a7ca00f01f574eb92446c3df833695',
+    note: 'This theme is restricted to the Faculty of Technology, Department of Engineering Technology (University of Jaffna). The download package is available only to authorised administrators. Backup & Restore is a theme-managed foundation and still requires real WordPress runtime testing before claiming production readiness.',
     changelog: {
       added: [
-        'Backup feature: export FOT theme data as downloadable JSON files (site content, specialisations, curriculum, staff, facilities, downloads, research and theme settings).',
-        'Bulk JSON upload: select multiple JSON backup files at once to restore or migrate theme data in a single action.',
-        'Import validation and confirmation: uploaded JSON files are checked for structure and version compatibility before any existing content is replaced, with a clear summary of what will be restored.',
-        'Backup log in the FOT admin area showing exported and imported JSON files with dates and status.',
+        'Backup & Restore (ZIP-only) foundation under Website Management: export one ZIP backup and restore from one ZIP backup.',
+        'Versioned backup manifest (manifest.json), CSV data exports for discovered theme-managed content/settings, and packaged media/documents (media/images, media/documents).',
+        'Media mapping/relationship metadata (metadata/media-map.json, metadata/relationships.json, metadata/settings.json) for restore.',
+        'Import validation/preview (record counts, new/existing/invalid, missing media, compatibility warnings) and import modes: Add new, Update matching, Restore backup/sync (no automatic deletions).',
+        'Security controls for ZIP import: capability/nonce checks, safe extraction (path traversal/ZIP entry validation), size/count limits, media type validation, sanitization, and temp-file cleanup.',
+        'Backup & Restore documentation (docs/backup-restore.md) and collapsible ZIP structure reference in the admin page.',
+      ],
+      fixed: [
+        'Website favicon is applied to the frontend only; WordPress admin/login uses the default WordPress icon (not the site favicon).',
+        'Footer developer-credit checkbox default is now unchecked for new/default installs.',
+        'Admin dashboard hero logo display: removed white background and increased logo size.',
+        'Admin bar site-name now shows the UOJ color logo and “FOT-Engineering” label.',
+        'v1.1.0 ZIP packaging fixed to use the correct root folder name (FOT-Engineering/) for WordPress installation compatibility.',
       ],
     },
-    note: 'Upcoming version - planning announcement only. No ZIP package or checksum has been published yet, and no download link is available. The backup and bulk JSON upload tools are not included in v1.0.1.',
   },
   {
     version: '1.0.1',
     date: '2026-12-21',
-    status: 'latest-stable',
+    status: 'previous-stable',
     summary: 'Packaged release of FOT-Engineering with the complete SEO & Integrations module and finalised theme identity. Distributed to authorised FOT Engineering Technology administrators only.',
     requiresWordPress: '6.0',
     requiresPhp: '7.4',

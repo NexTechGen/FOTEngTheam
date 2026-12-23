@@ -7,7 +7,7 @@ WordPress theme. Built as a separate static application inside
 - Theme developer: **Ruzaid Ahamed** — https://ruzait.github.io
 - Product: custom classic WordPress theme for the Department of Engineering
   Technology, Faculty of Technology, University of Jaffna, Sri Lanka
-- Current verified theme version: **1.0.1**
+- Current verified theme version: **1.1.0**
 - Theme source (read-only for this project):
   `D:\opencode\FOT\wp-theme\fot-engineering`
 

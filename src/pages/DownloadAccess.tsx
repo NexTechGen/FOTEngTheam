@@ -82,13 +82,16 @@ export default function DownloadAccess() {
               <p>Your authorised theme package is ready.</p>
 
               <div style={{ marginTop: '1.25rem' }}>
-                <a className="btn btn--primary" href={downloadHref}>
+                <a className="btn btn--primary" href={downloadHref} target="_blank" rel="noopener noreferrer">
                   Download Theme
                 </a>
               </div>
 
-              <p style={{ marginTop: '1rem', color: 'var(--muted, #666)', fontSize: '.95rem' }}>
+              <p style={{ marginTop: '1rem', color: 'var(--text-muted, #666)', fontSize: '.95rem' }}>
                 The download button validates your approved request before redirecting to the authorised package.
+              </p>
+              <p style={{ marginTop: '.5rem', color: 'var(--text-muted, #666)', fontSize: '.9rem' }}>
+                If the download doesn’t open, try this link in an incognito/private window. Multiple signed-in Google accounts in the same browser can interfere with Google Drive downloads.
               </p>
             </>
           )}
