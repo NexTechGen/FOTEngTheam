@@ -117,7 +117,7 @@ export default function Download() {
                     <td>WP {r.requiresWordPress}+ · PHP {r.requiresPhp}+</td>
                     <td>
                       {(r.status === 'latest-stable' || r.status === 'previous-stable')
-                        ? <button type="button" className={r.status === 'latest-stable' ? 'btn btn--primary btn--sm' : 'btn btn--outline btn--sm'} onClick={() => openRequest(r.version)}>Request v{r.version}</button>
+                        ? <button type="button" className={r.status === 'latest-stable' ? 'btn btn--primary btn--sm' : 'btn btn--ghost btn--sm'} onClick={() => openRequest(r.version)}>Request v{r.version}</button>
                         : <span className="tag tag--slate">No public package</span>}
                     </td>
                   </tr>

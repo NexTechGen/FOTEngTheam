@@ -89,6 +89,8 @@ pre code { background: none; padding: 0; color: inherit; }
 .btn--ghost:hover { background: rgba(255,255,255,.11); color: white; }
 .btn--outline { background: transparent; color: var(--text); border-color: var(--border); }
 .btn--outline:hover { border-color: var(--accent); color: var(--accent); }
+.section--dark .btn--outline { color: #f0f4ff; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.04); }
+.section--dark .btn--outline:hover { border-color: #ffffff; color: #ffffff; background: rgba(255,255,255,.1); }
 .btn--light { background: white; color: var(--ink); }
 .btn--light:hover { color: var(--accent); }
 .btn--sm { padding: .6rem 1rem; font-size: .84rem; border-radius: 9px; }
