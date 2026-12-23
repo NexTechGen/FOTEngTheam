@@ -94,13 +94,13 @@ export const docs: DocArticle[] = [
     description: 'Where to edit each part of the website from the WordPress admin.',
     readingTime: 5,
     updated: '2026-12-21',
-    related: ['overview', 'site-content', 'content-model'],
+    related: ['overview', 'site-content', 'content-model', 'backup-restore'],
     sections: [
       {
         id: 'hub',
         title: 'FOT Website Management',
         paragraphs: [
-          'The central menu contains the Overview dashboard, Website Branding & Footer and FOT Site Content. The core WordPress dashboard redirects to the FOT dashboard.',
+          'The central menu contains the Overview dashboard, Website Branding & Footer, FOT Site Content, and Backup & Restore (v1.1.0+). The core WordPress dashboard redirects to the FOT dashboard.',
         ],
       },
       {
@@ -112,6 +112,7 @@ export const docs: DocArticle[] = [
           'Staff: Staff menu. Research: Research menu. News: Posts. Downloads: Downloads menu. Facilities: Facilities menu. Specialisations: Specialisation Pages.',
           'Images and PDFs: Media Library or Select / Upload buttons on FOT screens.',
           'Upload problems: Media → Upload Health / Test.',
+          'Backup & Restore (ZIP): FOT Website Management -> Backup & Restore (export/import theme-managed data and media).',
         ],
       },
       {
@@ -910,13 +911,82 @@ export const docs: DocArticle[] = [
     ],
   },
   {
+    id: 'backup-restore',
+    title: 'Backup & Restore (ZIP)',
+    category: 'Configuration',
+    description: 'Export and restore theme-managed FOT content, media, and settings as one ZIP backup file.',
+    readingTime: 6,
+    updated: '2026-12-23',
+    related: ['admin-map', 'updates', 'fix-uploads', 'content-model'],
+    sections: [
+      {
+        id: 'where',
+        title: 'Where to find it',
+        paragraphs: [
+          'Open FOT Website Management -> Backup & Restore. This tool is available in FOT-Engineering v1.1.0 and later.',
+          'It is designed for theme-managed website content and settings. It is not a full WordPress site backup (it does not replace database/server backups).',
+        ],
+      },
+      {
+        id: 'export',
+        title: 'Export a full backup ZIP',
+        steps: [
+          'Go to FOT Website Management -> Backup & Restore.',
+          'Click "Download Full Backup ZIP".',
+          'Save the ZIP file safely (for example: FOT-Engineering-Backup-<version>-<date>.zip).',
+        ],
+        bullets: [
+          'The ZIP includes manifest.json, README.txt, data/*.csv, media/images, media/documents, and metadata files (media-map.json, settings.json, relationships.json).',
+          'Data covers theme-managed content such as staff, specialisations, research, news/notices, downloads, facilities, specialisation pages, and supported theme settings/options.',
+          'Actual local media/documents referenced by supported content are packaged inside the ZIP when available.',
+        ],
+      },
+      {
+        id: 'import',
+        title: 'Restore / import a backup ZIP',
+        steps: [
+          'Go to FOT Website Management -> Backup & Restore.',
+          'Select a backup ZIP file and choose an import mode.',
+          'Click "Upload & Preview Backup". Review counts, warnings, and missing media notes.',
+          'Click "Apply Import" to confirm. The import runs in batches and shows progress/results.',
+        ],
+        paragraphs: [
+          'Import modes: Add new only (skip existing matches), Update matching records (update matches and add missing), and Restore backup / sync (update matches, add missing, and apply backed-up settings).',
+          'The tool previews before applying changes. It does not automatically delete existing WordPress content that is missing from the ZIP.',
+        ],
+        note: 'Always test restore on a staging/local copy first when possible, especially for large sites or important updates.',
+      },
+      {
+        id: 'safety',
+        title: 'Safety checks and limits',
+        bullets: [
+          'Requires WordPress admin capability and nonce checks for export/import actions.',
+          'ZIP entries are validated (no path traversal / unsafe paths). Upload/extraction limits and file type checks are applied.',
+          'CSV/media/settings data is validated/sanitized before import; executable code from ZIP is not executed.',
+          'Media is imported into the WordPress Media Library and remapped to restored content where possible.',
+          'If a media file is missing from the ZIP, the record is still imported and a warning is shown.',
+        ],
+      },
+      {
+        id: 'limitations',
+        title: 'Limitations (important)',
+        bullets: [
+          'This is a theme-managed backup/restore foundation, not a full WordPress backup.',
+          'It does not back up the full database, plugins, WordPress core, or unrelated custom content.',
+          'Real WordPress runtime testing is still required before claiming production readiness for every environment.',
+          'For major updates, keep a separate full WordPress/database backup as well.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'updates',
     title: 'Updates and releases',
     category: 'Updates and Releases',
     description: 'How release records work and how to update a theme installation safely.',
     readingTime: 5,
     updated: '2026-12-21',
-    related: ['developer-modules', 'styles', 'fix-install'],
+    related: ['developer-modules', 'styles', 'fix-install', 'backup-restore'],
     sections: [
       {
         id: 'manifest',
@@ -939,7 +1009,7 @@ export const docs: DocArticle[] = [
       {
         id: 'safety',
         title: 'Update safety',
-        note: 'Back up files and the database before any update. Updates are not automatically safe without a backup.',
+        note: 'Back up files and the database before any update. Updates are not automatically safe without a backup. If you use FOT-Engineering v1.1.0+, you can also export a theme Backup ZIP from FOT Website Management -> Backup & Restore (theme-managed content/settings/media only; still keep a full WordPress/database backup).',
         paragraphs: [
           'Activation defaults never overwrite administrator choices, and page creation is idempotent. Still verify content and menus after replacing theme files.',
         ],

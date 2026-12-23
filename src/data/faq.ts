@@ -64,8 +64,15 @@ export const faqs: FaqItem[] = [
     question: 'How do I update the theme?',
     category: 'Updates',
     answer:
-      'Back up files and the database first. Download the new release ZIP from this site, then upload it through Appearance → Themes → Add New → Upload Theme, or replace the theme folder in LocalWP. Older release files remain available.',
+      'Back up files and the database first. If you use FOT-Engineering v1.1.0+, you can also export a theme Backup ZIP from FOT Website Management -> Backup & Restore (theme-managed content/settings/media only). Then download the new release ZIP from this site and upload it through Appearance -> Themes -> Add New -> Upload Theme, or replace the theme folder in LocalWP. Older release files remain available.',
     link: { label: 'Update guide', to: '/InstallationGuide/doc/updates' },
+  },
+  {
+    question: 'How do I back up and restore FOT theme content?',
+    category: 'Updates',
+    answer:
+      'In FOT-Engineering v1.1.0+, open FOT Website Management -> Backup & Restore. Export one full ZIP backup (data, media, settings metadata) or upload a backup ZIP to preview and restore. Import modes are Add new, Update matching, or Restore backup/sync (no automatic deletion). This is a theme-managed backup foundation, not a full WordPress site backup.',
+    link: { label: 'Backup & Restore guide', to: '/InstallationGuide/doc/backup-restore' },
   },
   {
     question: 'Will updating the theme delete my website content?',
