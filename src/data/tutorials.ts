@@ -107,6 +107,7 @@ export const tutorials: Tutorial[] = [
       { title: 'Review Website Settings', body: 'Open Website Branding & Footer and FOT Site Content. Every field is pre-filled with its current live value, and a read-only summary shows what the website is using.' },
       { title: 'Add or import content', body: 'Populate Staff, Research, News (Posts), Downloads, Facilities and Specialisation Pages. Each module has an import/repair screen for the bundled legacy data; imports are idempotent.' },
       { title: 'Configure the footer', body: 'Set footer logo width, copyright text, social links and developer credit visibility in Website Branding & Footer / FOT Site Content.' },
+      { title: 'Create a backup (v1.1.0+)', body: 'Open FOT Website Management -> Backup & Restore and download a Full Backup ZIP before major changes. Keep it with a separate full WordPress/database backup for migrations.' },
     ],
   }),
 
@@ -142,7 +143,7 @@ export const tutorials: Tutorial[] = [
       { title: 'Read the live counts', body: 'Stat cards show current numbers for staff, research, news, downloads, facilities, specialisations and media files.' },
       { title: 'Use quick actions', body: 'Quick links open the most common editors without searching the menu.' },
       { title: 'Check system status', body: 'The dashboard includes recent activity, a content overview and a Setup & Legacy Data Status table showing which modules are managed in WordPress.' },
-      { title: 'Find the three main screens', body: 'FOT Website Management contains Overview, Website Branding & Footer and FOT Site Content. Other editors live under their own WordPress menus.' },
+      { title: 'Find the main screens', body: 'FOT Website Management contains Overview, Website Branding & Footer, FOT Site Content, and Backup & Restore (v1.1.0+). Other editors live under their own WordPress menus.' },
     ],
   }),
   t({
