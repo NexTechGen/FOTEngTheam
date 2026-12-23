@@ -38,7 +38,7 @@ export const faqs: FaqItem[] = [
     category: 'Troubleshooting',
     answer:
       'The favicon resolves in this order: saved theme favicon → WordPress Site Icon (only when its attachment file exists) → the bundled UOJ icon. Check the Site Icon in WordPress or set a favicon in Website Branding & Footer, then clear any browser or page cache.',
-    link: { label: 'Favicon troubleshooting', to: '/InstallationGuide/doc/fix-favicon' },
+    link: { label: 'Favicon troubleshooting', to: '/InstallationGuide/doc/branding' },
   },
   {
     question: 'How do I upload images and PDFs?',

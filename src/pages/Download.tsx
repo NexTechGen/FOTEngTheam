@@ -54,11 +54,11 @@ export default function Download() {
         text="Request the FOT Engineering WordPress Theme and review release information. The developer will manually send the download information after reviewing your request."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Download' }]}
         actions={
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.8rem', marginTop: '1.6rem', alignItems: 'center' }}>
+          <div className="download-hero-actions">
             <button type="button" className="btn btn--primary" onClick={() => openRequest(latestRelease.version)}>
               Download FOT Engineering <span aria-hidden="true">→</span>
             </button>
-            <span style={{ color: 'var(--text-on-dark-muted)', fontSize: '.9rem' }}>Admin-reviewed request · no public direct download</span>
+            <span className="download-hero-note">Admin-reviewed request · no public direct download</span>
           </div>
         }
       />
@@ -105,17 +105,17 @@ export default function Download() {
       <section className="section section--dark section--dark-glow section--tight">
         <div className="container">
           <SectionHead eyebrow="Release files" title="Version overview" text="Release records are listed for accuracy. The theme package is shared manually after a request is reviewed." />
-          <div className="table-wrap table-wrap--dark">
-            <table>
+          <div className="table-wrap table-wrap--dark version-table-wrap">
+            <table className="version-table">
               <thead><tr><th>Version</th><th>Release date</th><th>Status</th><th>Compatibility</th><th>Access</th></tr></thead>
               <tbody>
                 {releases.map((r) => (
                   <tr key={r.version}>
-                    <td><a href={`#v${r.version}`}>v{r.version}</a></td>
-                    <td>{formatDate(r.date)}</td>
-                    <td><span className={`tag ${r.status === 'latest-stable' ? 'tag--mint' : 'tag--amber'}`}>{statusLabel[r.status]}</span></td>
-                    <td>WP {r.requiresWordPress}+ · PHP {r.requiresPhp}+</td>
-                    <td>
+                    <td data-label="Version"><a href={`#v${r.version}`}>v{r.version}</a></td>
+                    <td data-label="Released">{formatDate(r.date)}</td>
+                    <td data-label="Status"><span className={`tag ${r.status === 'latest-stable' ? 'tag--mint' : 'tag--amber'}`}>{statusLabel[r.status]}</span></td>
+                    <td data-label="Compatibility">WP {r.requiresWordPress}+ · PHP {r.requiresPhp}+</td>
+                    <td data-label="Access">
                       {(r.status === 'latest-stable' || r.status === 'previous-stable')
                         ? <button type="button" className={r.status === 'latest-stable' ? 'btn btn--primary btn--sm' : 'btn btn--ghost btn--sm'} onClick={() => openRequest(r.version)}>Request v{r.version}</button>
                         : <span className="tag tag--slate">No public package</span>}

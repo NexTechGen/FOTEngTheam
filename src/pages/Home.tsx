@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { features, theme } from '../data/theme'
-import { themeScreenshot } from '../data/screenshots'
 import { latestRelease } from '../data/releases'
 import { useSeo } from '../hooks'
 import { Reveal, SectionHead } from '../components/Ui'
+import ThemeShowcase from '../components/ThemeShowcase'
 
 export default function Home() {
   useSeo(
@@ -101,7 +101,7 @@ export default function Home() {
               {theme.description}
             </p>
             <div className="hero-actions hero-anim" style={{ '--d': '280ms' } as React.CSSProperties}>
-              <Link className="btn btn--primary" to="/download#request">Download FOT Engineering <span aria-hidden="true">→</span></Link>
+              <Link className="btn btn--primary" to="/download">Download FOT Engineering <span aria-hidden="true">→</span></Link>
               <Link className="btn btn--ghost" to="/InstallationGuide">Explore the installation guide</Link>
             </div>
             <dl className="hero-meta hero-anim" style={{ '--d': '360ms' } as React.CSSProperties}>
@@ -113,10 +113,10 @@ export default function Home() {
           <div ref={previewRef} className="preview-stage hero-anim" style={{ '--d': '320ms' } as React.CSSProperties}>
             <div className="preview-glow" aria-hidden="true" />
             <div className="browser float">
-              <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>fot-engineering / homepage</span></div>
-              <img src={themeScreenshot} alt="FOT Engineering theme homepage preview — real theme screenshot" width={1487} height={842} />
+              <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>fot-engineering / live preview</span></div>
+              <ThemeShowcase />
             </div>
-            <span className="preview-caption">Screenshot preview</span>
+            <span className="preview-caption">Interactive theme preview</span>
           </div>
         </div>
       </section>
@@ -135,7 +135,7 @@ export default function Home() {
                     <Link className="btn btn--outline" to="/InstallationGuide">Installation guide</Link>
                   </div>
                 </div>
-                <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+                <div className="stat-grid">
                   <div className="stat-card"><strong>{latestRelease.version}</strong><span>Current version</span></div>
                   <div className="stat-card"><strong>{latestRelease.date}</strong><span>Release date</span></div>
                   <div className="stat-card"><strong>WP {latestRelease.requiresWordPress}+</strong><span>WordPress</span></div>
@@ -155,7 +155,7 @@ export default function Home() {
             Follow the installation guide and use the documentation whenever you need it. The theme package is provided to authorised FOT Engineering Technology administrators.
           </p>
           <div className="hero-actions" style={{ justifyContent: 'center' }}>
-            <Link className="btn btn--primary" to="/download#request">Download FOT Engineering</Link>
+            <Link className="btn btn--primary" to="/download">Download FOT Engineering</Link>
             <Link className="btn btn--ghost" to="/InstallationGuide">Installation Guide</Link>
           </div>
         </div>

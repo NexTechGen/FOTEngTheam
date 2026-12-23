@@ -3,8 +3,9 @@
 Location: `D:\opencode\FOT\theme-site`
 
 This is a static React/Vite single-page application. There is no database and no
-server-side code. The downloadable ZIP files are static files in
-`public/downloads/` and are served unchanged.
+server-side code. Theme access is handled manually: the request form submits to
+a Google Apps Script Web App configured via `VITE_DOWNLOAD_REQUEST_ENDPOINT`,
+and approved requesters receive a secure link by email.
 
 ## 1. Before building
 
@@ -52,9 +53,9 @@ rewrite to `/index.html`.
 
 ### Apache
 
-The included `public/.htaccess` is copied into `dist/` and rewrites unknown
-paths to `/index.html`. Ensure `mod_rewrite` is enabled and `AllowOverride` is
-configured. Serve the whole `dist/` directory as the document root.
+Add a rewrite rule to send unknown paths to `/index.html`. Ensure `mod_rewrite`
+is enabled and `AllowOverride` is configured. Serve the whole `dist/` directory
+as the document root.
 
 ### nginx
 
@@ -83,17 +84,12 @@ Redirect HTTP to HTTPS. HTTPS is required for a trustworthy download centre.
 
 ## 4. Verify deployment
 
-- Open `/`, `/downloads`, `/docs`, `/tutorials/installation/install-via-wordpress`
+- Open `/`, `/download`, `/InstallationGuide`,
+  `/InstallationGuide/tutorial/install-via-wordpress`, `/faq` and `/developer`
   directly and refresh each page — SPA fallback must return `index.html`.
-- Download `FOT-Engineering-1.1.0.zip` and check the SHA-256 shown on the
-  download page:
-
-  ```powershell
-  Get-FileHash .\FOT-Engineering-1.1.0.zip -Algorithm SHA256
-  ```
-
-- Confirm the archive contains `FOT-Engineering/style.css`.
-- Check `/sitemap.xml` and `/robots.txt`.
+- Confirm `/download` does not open the request dialog until a request button is
+  clicked, and that the 7 preview frames load under `/aninamtion/`.
+- Check `/sitemap.xml` and `/robots.txt` and set the production origin in both.
 
 ## 5. Publishing a new theme release
 
@@ -103,7 +99,8 @@ Redirect HTTP to HTTPS. HTTPS is required for a trustworthy download centre.
 3. Copy the printed size and SHA-256 into `src/data/releases.ts` as a new record;
    keep all older records and ZIP files.
 4. Run `npm.cmd run release:verify`.
-5. Rebuild and redeploy.
+5. Rebuild and redeploy; share the verified ZIP manually with approved
+   requesters rather than publishing it as a public file.
 
 Never change a ZIP without updating its checksum, and never label an unrelated
 file as a theme release.

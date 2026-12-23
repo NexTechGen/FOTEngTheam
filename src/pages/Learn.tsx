@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { tutorialGroups } from '../data/tutorials'
 import { learningItems, getLearningItem, learningPath, type LearningFilter, type LearningItem } from '../data/learning'
@@ -208,27 +208,27 @@ export function LearnArticle() {
             )}
 
             <div className="article-nav">
-              <div><span>Previous</span>{prev ? <Link to={learningPath(prev)}>← {prev.title}</Link> : <span>—</span>}</div>
-              <div><span>Next</span>{next ? <Link to={learningPath(next)}>{next.title} →</Link> : <span>—</span>}</div>
+              <div>
+                <span className="article-nav__label">Previous</span>
+                {prev ? (
+                  <Link className="article-nav__link" to={learningPath(prev)} aria-label={`Previous: ${prev.title}`}>
+                    <span className="article-nav__chevron" aria-hidden="true">&lt;</span>
+                    <span className="article-nav__text">← {prev.title}</span>
+                  </Link>
+                ) : <span>—</span>}
+              </div>
+              <div>
+                <span className="article-nav__label">Next</span>
+                {next ? (
+                  <Link className="article-nav__link" to={learningPath(next)} aria-label={`Next: ${next.title}`}>
+                    <span className="article-nav__text">{next.title} →</span>
+                    <span className="article-nav__chevron" aria-hidden="true">&gt;</span>
+                  </Link>
+                ) : <span>—</span>}
+              </div>
             </div>
 
-            {item.related.length > 0 && (
-              <div style={{ marginTop: '2.5rem' }}>
-                <h3>{isTutorial ? 'Related tutorials' : 'Related articles'}</h3>
-                <div className="grid grid--2">
-                  {item.related.map((rid) => {
-                    const rel = getLearningItem(rid, item.kind)
-                    return rel ? (
-                      <Link className="mini-card" key={rid} to={learningPath(rel)}>
-                        <span className="tag">{categoryLabel(rel)}</span>
-                        <h3 style={{ marginTop: '.7rem' }}>{rel.title}</h3>
-                        <p>{rel.description}</p>
-                      </Link>
-                    ) : null
-                  })}
-                </div>
-              </div>
-            )}
+            <RelatedArticles ids={item.related} kind={item.kind} isTutorial={isTutorial} />
           </article>
           <aside className="toc">
             <h4>On this page</h4>
@@ -246,5 +246,116 @@ export function LearnArticle() {
         </div>
       </section>
     </>
+  )
+}
+
+function RelatedArticles({ ids, kind, isTutorial }: { ids: string[]; kind: LearningItem['kind']; isTutorial: boolean }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const dragMoved = useRef(false)
+  const [canPrev, setCanPrev] = useState(false)
+  const [canNext, setCanNext] = useState(false)
+  const cards = ids.map((rid) => getLearningItem(rid, kind)).filter((x): x is LearningItem => Boolean(x))
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      setCanPrev(el.scrollLeft > 2)
+      setCanNext(el.scrollLeft < max - 2)
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => { el.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+  }, [ids])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let down = false
+    let startX = 0
+    let startLeft = 0
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      down = true
+      dragMoved.current = false
+      startX = e.clientX
+      startLeft = el.scrollLeft
+    }
+    const onMove = (e: PointerEvent) => {
+      if (!down) return
+      const dx = e.clientX - startX
+      if (Math.abs(dx) > 6) {
+        dragMoved.current = true
+        el.classList.add('is-dragging')
+      }
+      if (dragMoved.current) el.scrollLeft = startLeft - dx
+    }
+    const onUp = () => { down = false; el.classList.remove('is-dragging') }
+    el.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
+    return () => {
+      el.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+    }
+  }, [])
+
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = ref.current
+    if (!el) return
+    const card = el.querySelector<HTMLElement>('.mini-card')
+    const gap = parseFloat(getComputedStyle(el).columnGap || '0') || 0
+    const step = (card ? card.offsetWidth : el.clientWidth * 0.85) + gap
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  const onScrollKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); scrollByCard(1) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); scrollByCard(-1) }
+  }
+
+  if (cards.length === 0) return null
+
+  return (
+    <div className="related-block">
+      <h3>{isTutorial ? 'Related tutorials' : 'Related articles'}</h3>
+      <div
+        ref={ref}
+        className="related-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label={isTutorial ? 'Related tutorials carousel' : 'Related articles carousel'}
+        onKeyDown={onScrollKey}
+        onClickCapture={(e) => {
+          if (dragMoved.current) {
+            e.preventDefault()
+            e.stopPropagation()
+            dragMoved.current = false
+          }
+        }}
+      >
+        {cards.map((rel) => (
+          <Link className="mini-card" key={`${rel.kind}-${rel.id}`} to={learningPath(rel)}>
+            <span className="tag">{categoryLabel(rel)}</span>
+            <h3 style={{ marginTop: '.7rem' }}>{rel.title}</h3>
+            <p>{rel.description}</p>
+          </Link>
+        ))}
+      </div>
+      <div className="related-nav" role="group" aria-label={isTutorial ? 'Scroll related tutorials' : 'Scroll related articles'}>
+        <button type="button" className="feat-arrow" onClick={() => scrollByCard(-1)} disabled={!canPrev} aria-label={isTutorial ? 'Previous related tutorials' : 'Previous related articles'}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button type="button" className="feat-arrow" onClick={() => scrollByCard(1)} disabled={!canNext} aria-label={isTutorial ? 'Next related tutorials' : 'Next related articles'}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+    </div>
   )
 }

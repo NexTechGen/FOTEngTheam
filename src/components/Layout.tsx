@@ -37,7 +37,7 @@ function Header() {
           </ul>
         </nav>
         <div className="header-actions">
-          <Link className="btn btn--primary btn--sm" to="/download#request">Download</Link>
+          <Link className="btn btn--primary btn--sm" to="/download">Download</Link>
         </div>
       </div>
     </header>
@@ -65,7 +65,7 @@ function Footer() {
           <div>
             <h4>Product</h4>
             <ul>
-              <li><Link to="/download#request">Download</Link></li>
+              <li><Link to="/download">Download</Link></li>
             </ul>
           </div>
           <div>

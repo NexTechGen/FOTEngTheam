@@ -83,7 +83,7 @@ export const tutorials: Tutorial[] = [
     category: 'Installation',
     difficulty: 'Beginner',
     readingTime: 8,
-    related: ['wp-admin-overview', 'branding-logo-favicon', 'navigation', 'site-content', 'staff', 'research', 'news', 'downloads', 'footer', 'backup-restore'],
+    related: ['wp-admin-overview', 'branding-logo-favicon', 'navigation', 'site-content', 'staff', 'research', 'news', 'upload-documents', 'footer', 'backup-restore'],
     steps: [
       { title: 'Confirm activation and required pages', body: 'On activation the theme creates eleven pages with the correct templates: Home, About, Staff, Research, News, Downloads, Facilities, Contact and the three specialisation pages. If they are missing, use FOT Website Management → Create / Repair Pages (safe to re-run).' },
       { title: 'Set permalinks', body: 'Go to Settings → Permalinks, select “Post name” and save changes.' },
@@ -239,7 +239,7 @@ export const tutorials: Tutorial[] = [
     category: 'Administration',
     difficulty: 'Beginner',
     readingTime: 5,
-    related: ['downloads', 'upload-health', 'news'],
+    related: ['documents', 'upload-health', 'news'],
     steps: [
       { title: 'Upload the file', body: 'Go to Media → Add New, or click Select / Upload inside a Downloads entry. jpg, jpeg, png, gif, webp and pdf uploads are allowed by the theme.' },
       { title: 'Create a Downloads entry', body: 'Open Downloads → Add New and set title, file URL, format, size and description.' },
@@ -272,7 +272,7 @@ export const tutorials: Tutorial[] = [
     category: 'Administration',
     difficulty: 'Intermediate',
     readingTime: 6,
-    related: ['specialisations', 'download-documents', 'site-content'],
+    related: ['specialisations', 'upload-documents', 'site-content'],
     steps: [
       { title: 'Open a specialisation entry', body: 'Navigate to Specialisation Pages → edit one of the three programmes.' },
       { title: 'Expand the curriculum section', body: 'Years are collapsible; each semester can also be collapsed independently so editors can focus on one section.' },

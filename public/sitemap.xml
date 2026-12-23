@@ -2,361 +2,367 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://example.com/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://example.com/learn</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://example.com/download</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://example.com/gallery</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://example.com/faq</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://example.com/developer</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/overview</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/overview</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/admin-map</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/admin-map</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/install-theme</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/install-theme</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/setup-pages</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/setup-pages</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/branding</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/branding</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/navigation</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/navigation</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/site-content</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/site-content</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/footer</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/footer</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/content-model</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/content-model</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/staff-research</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/staff-research</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/news-events</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/news-events</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/documents</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/documents</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/specialisations</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/specialisations</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/styles</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/styles</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/seo</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/seo</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/verification-tags</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/verification-tags</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/analytics</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/analytics</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/structured-data</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/structured-data</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/upload-health</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/upload-health</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/fix-install</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/fix-install</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/fix-pages</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/fix-pages</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/fix-menu</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/fix-menu</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/fix-uploads</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/fix-uploads</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/developer-architecture</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/developer-architecture</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/developer-modules</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/developer-modules</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/updates</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/backup-restore</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/doc/license</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/updates</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/download-the-theme</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/doc/license</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/install-via-wordpress</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/download-the-theme</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/initial-setup</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/install-via-wordpress</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/intro-fot-engineering</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/initial-setup</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/wp-admin-overview</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/intro-fot-engineering</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/branding-logo-favicon</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/wp-admin-overview</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/navigation</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/branding-logo-favicon</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/footer</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/navigation</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/staff</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/footer</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/research</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/staff</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/news</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/research</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/upload-documents</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/news</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/specialisations</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/upload-documents</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/curriculum</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/specialisations</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/facilities</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/curriculum</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/configure-seo</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/facilities</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/google-search-console</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/configure-seo</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/google-analytics</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/google-search-console</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/bing-webmaster</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/google-analytics</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/social-links</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/bing-webmaster</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/folder-structure</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/social-links</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/theme-architecture</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/backup-restore</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/dev-install</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/folder-structure</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/theme-modules</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/theme-architecture</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/styles</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/dev-install</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/theme-updates</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/theme-modules</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://example.com/learn/tutorial/releases</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://example.com/InstallationGuide/tutorial/styles</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://example.com/InstallationGuide/tutorial/theme-updates</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://example.com/InstallationGuide/tutorial/releases</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

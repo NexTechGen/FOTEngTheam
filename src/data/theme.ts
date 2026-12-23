@@ -74,7 +74,7 @@ export const features: Feature[] = [
   },
   {
     title: 'News and events',
-    description: 'Post news, notices and events through WordPress Posts using the themeu2019s designed cards and full-notice layout.',
+    description: 'Post news, notices and events through WordPress Posts using the theme’s designed cards and full-notice layout.',
     icon: '◷',
     availability: 'available',
     detail: 'Posts are used for news; a News Import screen and full-notice display are included.',
@@ -122,7 +122,7 @@ export const features: Feature[] = [
   },
   {
     title: 'Responsive design',
-    description: 'Deliver a consistent experience across desktop, tablet and mobile with the themeu2019s preserved responsive layout.',
+    description: 'Deliver a consistent experience across desktop, tablet and mobile with the theme’s preserved responsive layout.',
     icon: '▢',
     availability: 'available',
     detail: 'Real desktop, tablet and mobile captures are shown in the gallery where available.',

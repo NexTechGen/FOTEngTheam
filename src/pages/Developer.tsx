@@ -22,8 +22,8 @@ export default function Developer() {
           <div className="grid grid--2" style={{ alignItems: 'stretch' }}>
             <Reveal>
               <div className="card card--dark" style={{ background: 'linear-gradient(160deg,#0b1220 0%,#16264d 55%,#122044 100%)', color: '#e8edf7', border: '1px solid rgba(122,161,255,.18)', boxShadow: '0 18px 50px rgba(8,15,35,.35)', padding: '2rem', display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '1.5rem', flexWrap: 'nowrap' }}>
-                  <div style={{ position: 'relative', flexShrink: 0 }}>
+                <div className="dev-profile">
+                  <div className="dev-profile__avatar">
                     <div style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'linear-gradient(135deg, rgba(122,161,255,.7), rgba(52,211,153,.45))', opacity: .9 }} aria-hidden="true" />
                     <img
                       src="/ruzaid.png"
@@ -31,12 +31,11 @@ export default function Developer() {
                       width={200}
                       height={200}
                       loading="lazy"
-                      style={{ position: 'relative', width: 'clamp(120px, 28vw, 200px)', height: 'clamp(120px, 28vw, 200px)', borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', border: '4px solid #111c33', display: 'block' }}
                     />
                   </div>
-                  <div style={{ minWidth: 0 }}>
-                    <h2 style={{ color: '#fff', fontSize: '2rem', lineHeight: 1.15, marginBottom: '.4rem' }}>Ruzaid Ahamed</h2>
-                    <p style={{ color: '#9fb3e6', fontWeight: 500, margin: 0, fontSize: '.95rem', lineHeight: 1.6 }}>Electro Technology Undergraduate &middot; Web Developer &middot; IoT &amp; Automation Enthusiast</p>
+                  <div className="dev-profile__intro">
+                    <h2>Ruzaid Ahamed</h2>
+                    <p>Electro Technology Undergraduate &middot; Web Developer &middot; IoT &amp; Automation Enthusiast</p>
                   </div>
                 </div>
 

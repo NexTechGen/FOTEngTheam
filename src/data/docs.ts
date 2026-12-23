@@ -206,7 +206,7 @@ export const docs: DocArticle[] = [
     description: 'Configure the header logo, footer logo, favicon, widths and developer credit.',
     readingTime: 5,
     updated: '2026-12-21',
-    related: ['site-content', 'footer', 'fix-favicon'],
+    related: ['site-content', 'footer', 'branding-logo-favicon'],
     sections: [
       {
         id: 'branding-screen',

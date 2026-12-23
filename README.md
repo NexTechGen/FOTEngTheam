@@ -39,12 +39,14 @@ report.
 
 - `src/data/` — typed content: theme facts, releases, changelog, tutorials,
   documentation, the unified learning index, FAQ and screenshot index.
-- `src/pages/` — Home, Download (ZIP downloads, version records and full
-  changelog in one page), Gallery, Learning Centre (hub + 28 tutorials +
-  27 documentation articles), FAQ, Developer profile and 404.
-- `src/components/` — layout, cards, accordions, breadcrumbs and lightbox.
+- `src/pages/` — Home, Download (manual download request, version records and
+  full changelog in one page), Installation Guide hub (29 tutorials +
+  28 documentation articles), FAQ, Developer profile, download access status
+  pages and 404.
+- `src/components/` — layout, UI primitives, animated hero showcase and
+  download request dialog.
 - `scripts/` — release packaging/verification and sitemap generation.
-- `public/downloads/` — real, verified theme ZIP packages.
+- `public/aninamtion/` — the 7 frames used by the hero animated preview.
 - `public/screenshots/` — real captures copied from the original project.
 - `_legacy-prototype/` — the previous static prototype, preserved unchanged.
 
