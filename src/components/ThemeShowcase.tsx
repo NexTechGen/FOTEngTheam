@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 const FRAMES = [1, 2, 3, 4, 5, 6, 7].map((n) => `/aninamtion/${n}.png`)
-const FRAME_MS = 1400
+const FRAME_MS = 2000
 
 export default function ThemeShowcase() {
   const rootRef = useRef<HTMLDivElement>(null)
