@@ -156,8 +156,8 @@ export const pendingModules = [
   },
   {
     title: 'Tutorial videos',
-    status: 'not-available' as Availability,
-    note: 'No theme-specific tutorial videos were supplied. Tutorial pages show a clean “Video coming soon” state.',
+    status: 'in-development' as Availability,
+    note: 'Some tutorial videos are available and embedded on their tutorial pages. Tutorials without a video show a clean “Video coming soon” state with written steps.',
   },
 ]
 

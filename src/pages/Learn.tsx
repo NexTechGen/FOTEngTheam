@@ -24,6 +24,25 @@ const categoryLabel = (item: LearningItem) =>
 
 const kindTagClass = (item: LearningItem) => (item.kind === 'tutorial' ? 'tag tag--mint' : 'tag')
 
+const youtubeEmbedUrl = (url: string): string | null => {
+  try {
+    const u = new URL(url)
+    if (u.hostname === 'youtu.be') {
+      const id = u.pathname.replace('/', '').trim()
+      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null
+    }
+    if (u.hostname === 'www.youtube.com' || u.hostname === 'youtube.com' || u.hostname === 'm.youtube.com') {
+      const id = u.searchParams.get('v')
+      if (id) return `https://www.youtube-nocookie.com/embed/${id}`
+      const parts = u.pathname.split('/').filter(Boolean)
+      if ((parts[0] === 'embed' || parts[0] === 'shorts') && parts[1]) return `https://www.youtube-nocookie.com/embed/${parts[1]}`
+    }
+  } catch {
+    return null
+  }
+  return null
+}
+
 const searchText = (item: LearningItem) =>
   item.kind === 'tutorial'
     ? `${item.title} ${item.description} ${item.category} ${item.steps.map((s) => `${s.title} ${s.body}`).join(' ')}`
@@ -142,6 +161,25 @@ export function LearnArticle() {
 
             {item.kind === 'tutorial' ? (
               <>
+                <h2 id="video">Video tutorial</h2>
+                {item.video && youtubeEmbedUrl(item.video) ? (
+                  <div className="video-embed">
+                    <iframe
+                      src={youtubeEmbedUrl(item.video)!}
+                      title={`${item.title} — video tutorial`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                    />
+                  </div>
+                ) : (
+                  <div className="video-placeholder" aria-label="Video coming soon">
+                    <span className="video-placeholder__icon" aria-hidden="true">▶</span>
+                    <p className="video-placeholder__title">Video coming soon</p>
+                    <p className="video-placeholder__text">A theme-specific video for this tutorial has not been published yet. Follow the written steps below.</p>
+                  </div>
+                )}
                 <h2 id="steps">Step-by-step instructions</h2>
                 {item.steps.map((step, i) => (
                   <div className="step" key={i}>
@@ -195,7 +233,10 @@ export function LearnArticle() {
           <aside className="toc">
             <h4>On this page</h4>
             {item.kind === 'tutorial' ? (
-              <a href="#steps">Step-by-step instructions</a>
+              <>
+                <a href="#video">Video tutorial</a>
+                <a href="#steps">Step-by-step instructions</a>
+              </>
             ) : (
               item.sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.title}</a>)
             )}

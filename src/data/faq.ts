@@ -110,7 +110,7 @@ export const faqs: FaqItem[] = [
     question: 'Are tutorial videos available?',
     category: 'Configuration',
     answer:
-      'No theme-specific tutorial videos were supplied. Tutorial pages provide written step-by-step instructions and show a “Video coming soon” state instead of embedding unrelated videos.',
+      'Some installation tutorials include embedded video walkthroughs. Tutorials that do not have a theme-specific video yet show a “Video coming soon” state and still provide full written step-by-step instructions.',
   },
 ]
 

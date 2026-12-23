@@ -1,7 +1,7 @@
 /**
  * Structured tutorial library. All steps are based on the actual FOT Engineering
- * theme screens and code. No tutorial videos were provided, so `video` stays
- * empty and the UI renders a "Video coming soon" state.
+ * theme screens and code. When a tutorial has a `video` URL, the UI embeds it;
+ * otherwise it shows a "Video coming soon" state.
  */
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'
@@ -43,6 +43,7 @@ export const tutorials: Tutorial[] = [
     category: 'Installation',
     difficulty: 'Beginner',
     readingTime: 3,
+    video: 'https://youtu.be/XJx3NIWMwB4',
     related: ['install-via-wordpress', 'install-via-localwp', 'initial-setup'],
     steps: [
       { title: 'Open the official theme website', body: 'This site is the product website for the FOT Engineering theme.' },
@@ -60,6 +61,7 @@ export const tutorials: Tutorial[] = [
     category: 'Installation',
     difficulty: 'Beginner',
     readingTime: 5,
+    video: 'https://youtu.be/YVesgx3OajQ',
     related: ['download-the-theme', 'initial-setup', 'wp-admin-overview'],
     steps: [
       { title: 'Log in to WordPress Admin', body: 'Open your site’s /wp-admin/ page and sign in with an administrator account.' },
